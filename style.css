@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Federant&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;.restart-button:active {
+    transform: scale(0.95);
+}
+
+@media screen and (max-width: 480px) {
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+   
+    .game-board {
+        margin: 15px auto;
+    }
+}
+
+@media screen and (max-height: 600px) {
+    .container {
+        padding: 10px;
+    }
+   
+    h1 {
+        margin-bottom: 10px;
+    }
+   
+    .game-board {
+        margin: 10px auto;
+    }
+   
+    .game-status {
+        margin: 10px 0;
+    }
+}  overflow: hidden;
+}
+
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    background-image: url(bg.jpg);
+    background-position: center center;
+    background-size: cover;
+    z-index: 2;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+    min-width: 320px;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    background: transparent;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 5px 5px 10px rgba(54, 54, 54, 0.349);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 187, 1, 0.651);
+    overflow: hidden;
+}
+
+h1 {
+    background: linear-gradient(135deg, rgb(240, 104, 25), rgb(214, 193, 3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-family: "Federant", serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(30px, 5vw, 45px);
+    margin-bottom: 15px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(60px, 100px));
+    grid-template-rows: repeat(3, minmax(60px, 100px));
+    gap: clamp(5px, 2vw, 10px);
+    margin: 20px auto;
+    width: min(320px, 90vw);
+    border-radius: 5px;
+}
+
+.cell {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    backdrop-filter: blur(45px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 5px 5px 10px rgba(82, 81, 81, 0.349);
+    border-radius: clamp(10px, 3vw, 20px);
+    border: 1px solid rgba(255, 187, 1, 0.651);
+    font-size: clamp(2em, 8vw, 3em);
+    font-family: elephant;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cell:hover {
+    background: linear-gradient(135deg, rgba(190, 44, 0, 0.096), rgba(219, 198, 9, 0.096));
+    /* Hover effect */
+}
+
+.cell.x-player {
+    color: #f2ff00;
+    /* Yellow for X */
+}
+
+.cell.o-player {
+    color: #1E90FF;
+    /* Blue for O */
+}
+
+.game-status {
+    margin: 15px 0;
+    font-size: clamp(1em, 4vw, 1.5em);
+    color: #2B0917;
+    padding: 0 10px;
+    word-wrap: break-word;
+}
+
+.restart-button {
+    width: 140px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(to right, #77530a, #ffd277, #77530a, #77530a, #ffd277, #77530a);
+    background-size: 250%;
+    background-position: left;
+    color: #ffd277;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition-duration: 1s;
+    overflow: hidden;
+}
+
+.restart-button::before {
+  position: absolute;
+  content: "RESTART";
+  color: #ffd277;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 97%;
+  height: 90%;
+  border-radius: 8px;
+  transition-duration: 1s;
+  background-color: rgba(0, 0, 0, 0.842);
+  background-size: 200%;
+}
+
+.restart-button:hover {
+  background-position: right;
+  transition-duration: 1s;
+}
+
+.restart-button:hover::before {
+  background-position: right;
+  transition-duration: 1s;
+}
+
+.restart-button:active {
+  transform: scale(0.95);
+}
